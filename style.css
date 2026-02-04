@@ -1,0 +1,889 @@
+/* ========================================
+   DEEPU & VARSHA - VALENTINE'S DAY 2026
+   ======================================== */
+
+/* CSS Variables */
+:root {
+    --primary-pink: #ff6b9d;
+    --soft-pink: #ffc2d1;
+    --lavender: #e0b0ff;
+    --peach: #ffd5c8;
+    --cream: #fff5f5;
+    --deep-rose: #d63384;
+    --blush: #ffb6c1;
+    --text-dark: #4a3f55;
+    --text-light: #7d6b8a;
+    --white: #ffffff;
+    --shadow: rgba(214, 51, 132, 0.15);
+    --glass-bg: rgba(255, 255, 255, 0.9);
+    --gradient-romantic: linear-gradient(135deg, #ffc2d1 0%, #e0b0ff 50%, #ffd5c8 100%);
+    --gradient-button: linear-gradient(135deg, #ff6b9d 0%, #d63384 100%);
+    --gradient-valentine: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+}
+
+/* Reset & Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background: var(--gradient-romantic);
+    min-height: 100vh;
+    color: var(--text-dark);
+    overflow-x: hidden;
+}
+
+.dancing {
+    font-family: 'Dancing Script', cursive;
+}
+
+/* ========================================
+   FLOATING HEARTS BACKGROUND
+   ======================================== */
+.floating-hearts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.floating-heart {
+    position: absolute;
+    font-size: 20px;
+    animation: floatUp 8s ease-in-out infinite;
+    opacity: 0.6;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.6;
+    }
+
+    90% {
+        opacity: 0.6;
+    }
+
+    100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* ========================================
+   SCREENS & CONTAINERS
+   ======================================== */
+.screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 1;
+    overflow-y: auto;
+}
+
+.screen.active {
+    display: flex;
+}
+
+.container {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border-radius: 30px;
+    padding: 40px;
+    max-width: 800px;
+    width: 100%;
+    box-shadow: 0 20px 60px var(--shadow);
+    position: relative;
+    animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================================
+   WELCOME SCREEN
+   ======================================== */
+.welcome-container {
+    text-align: center;
+    padding: 60px 40px;
+}
+
+.heart-icon {
+    font-size: 70px;
+    margin-bottom: 15px;
+    animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+.date-badge {
+    background: var(--gradient-valentine);
+    color: white;
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+.title {
+    font-size: 3.5rem;
+    color: var(--deep-rose);
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 4px rgba(255, 107, 157, 0.3);
+}
+
+.subtitle {
+    font-size: 1.4rem;
+    color: var(--primary-pink);
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.hint {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    margin-bottom: 35px;
+    font-style: italic;
+}
+
+/* ========================================
+   BUTTONS
+   ======================================== */
+.btn {
+    padding: 16px 45px;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: none;
+}
+
+.btn.primary {
+    background: var(--gradient-button);
+    color: var(--white);
+    box-shadow: 0 8px 25px rgba(255, 107, 157, 0.4);
+}
+
+.btn.primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(255, 107, 157, 0.5);
+}
+
+.btn.secondary {
+    background: var(--white);
+    color: var(--deep-rose);
+    border: 2px solid var(--soft-pink);
+}
+
+.btn.secondary:hover {
+    background: var(--soft-pink);
+    color: var(--white);
+}
+
+.back-btn {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: transparent;
+    border: none;
+    color: var(--text-light);
+    font-size: 1rem;
+    cursor: pointer;
+    font-family: 'Quicksand', sans-serif;
+    transition: color 0.3s ease;
+}
+
+.back-btn:hover {
+    color: var(--deep-rose);
+}
+
+/* ========================================
+   LEVEL SELECT
+   ======================================== */
+.section-title {
+    font-size: 2rem;
+    color: var(--deep-rose);
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.level-hint {
+    text-align: center;
+    color: var(--text-light);
+    margin-bottom: 30px;
+}
+
+.levels-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.level-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 25px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.level-card:hover:not(.locked) {
+    transform: translateY(-5px);
+    border-color: var(--primary-pink);
+    box-shadow: 0 10px 30px var(--shadow);
+}
+
+.level-card.locked {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.level-card.completed {
+    border-color: #4ade80;
+    background: linear-gradient(135deg, #f0fff4 0%, #dcfce7 100%);
+}
+
+.level-card.final {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, var(--soft-pink) 0%, var(--lavender) 100%);
+}
+
+.level-icon {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.level-card h3 {
+    color: var(--deep-rose);
+    margin-bottom: 5px;
+}
+
+.level-card p {
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+.level-status {
+    margin-top: 10px;
+    font-size: 0.85rem;
+    color: var(--text-light);
+}
+
+/* ========================================
+   LEVEL 1: QUIZ GAME
+   ======================================== */
+.level-intro {
+    text-align: center;
+    color: var(--text-light);
+    margin-bottom: 30px;
+}
+
+.quiz-container {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.progress-bar {
+    height: 8px;
+    background: var(--cream);
+    border-radius: 10px;
+    margin-bottom: 30px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--gradient-button);
+    width: 0%;
+    transition: width 0.5s ease;
+    border-radius: 10px;
+}
+
+.question-box {
+    background: var(--white);
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-size: 1.2rem;
+    color: var(--text-dark);
+}
+
+.options-box {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.option-btn {
+    padding: 15px 20px;
+    background: var(--white);
+    border: 2px solid var(--soft-pink);
+    border-radius: 15px;
+    cursor: pointer;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 1rem;
+    color: var(--text-dark);
+    transition: all 0.3s ease;
+    text-align: left;
+}
+
+.option-btn:hover {
+    background: var(--soft-pink);
+    color: var(--white);
+    transform: translateX(5px);
+}
+
+.option-btn.correct {
+    background: #4ade80;
+    border-color: #4ade80;
+    color: white;
+}
+
+.option-btn.sweet {
+    background: var(--lavender);
+    border-color: var(--lavender);
+    color: white;
+}
+
+.sweet-message {
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 20px;
+    text-align: center;
+    color: var(--text-dark);
+    animation: popIn 0.4s ease-out;
+}
+
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ========================================
+   LEVEL 2: HEARTS COLLECTION
+   ======================================== */
+.hearts-game {
+    text-align: center;
+}
+
+.hearts-counter {
+    font-size: 1.2rem;
+    color: var(--deep-rose);
+    margin-bottom: 20px;
+}
+
+.game-area {
+    position: relative;
+    width: 100%;
+    height: 350px;
+    background: linear-gradient(180deg, var(--cream) 0%, var(--soft-pink) 100%);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.collectible-heart {
+    position: absolute;
+    font-size: 35px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    animation: pulse 1s ease-in-out infinite, float 3s ease-in-out infinite;
+}
+
+.collectible-heart:hover {
+    transform: scale(1.3);
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.7;
+    }
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.love-reason {
+    background: var(--white);
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 15px;
+    animation: popIn 0.4s ease-out;
+}
+
+.love-reason p {
+    color: var(--deep-rose);
+    font-size: 1.1rem;
+    font-style: italic;
+}
+
+/* ========================================
+   LEVEL 3: MEMORY CARDS
+   ======================================== */
+.memory-game {
+    text-align: center;
+}
+
+.memory-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    max-width: 400px;
+    margin: 0 auto 20px;
+}
+
+.memory-card {
+    aspect-ratio: 1;
+    background: var(--gradient-button);
+    border-radius: 15px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    transition: all 0.4s ease;
+    transform-style: preserve-3d;
+}
+
+.memory-card:hover {
+    transform: scale(1.05);
+}
+
+.memory-card.flipped {
+    background: var(--white);
+    transform: rotateY(180deg);
+}
+
+.memory-card.revealed {
+    background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%);
+    cursor: default;
+}
+
+.memory-reveal {
+    background: var(--white);
+    padding: 25px;
+    border-radius: 15px;
+    margin-top: 20px;
+    animation: popIn 0.4s ease-out;
+}
+
+.memory-reveal p {
+    color: var(--text-dark);
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+/* ========================================
+   LEVEL 4: WORD UNLOCK
+   ======================================== */
+.words-game {
+    text-align: center;
+}
+
+.words-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.word-card {
+    padding: 20px 35px;
+    background: var(--white);
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--text-light);
+    border: 2px solid var(--soft-pink);
+}
+
+.word-card:hover:not(.unlocked) {
+    background: var(--soft-pink);
+    color: var(--white);
+    transform: scale(1.05);
+}
+
+.word-card.unlocked {
+    background: var(--gradient-button);
+    color: var(--white);
+    border-color: transparent;
+    cursor: default;
+}
+
+.word-meaning {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 20px;
+    animation: popIn 0.4s ease-out;
+}
+
+.word-meaning h3 {
+    color: var(--deep-rose);
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+}
+
+.word-meaning p {
+    color: var(--text-dark);
+    font-size: 1.15rem;
+    line-height: 1.7;
+}
+
+/* ========================================
+   LEVEL 5: THE LETTER
+   ======================================== */
+.letter-container {
+    max-width: 720px;
+}
+
+.letter-box {
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    border-radius: 25px;
+    padding: 45px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.1);
+    border: 2px solid #fde68a;
+}
+
+.letter-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.letter-date {
+    color: var(--primary-pink);
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.letter-header h2 {
+    color: var(--deep-rose);
+    font-size: 2.8rem;
+    margin-top: 10px;
+}
+
+.letter-content {
+    line-height: 2;
+    color: var(--text-dark);
+    font-size: 1.05rem;
+}
+
+.letter-content p {
+    margin-bottom: 20px;
+}
+
+.letter-content strong {
+    color: var(--deep-rose);
+}
+
+.letter-content em {
+    color: var(--primary-pink);
+}
+
+.promises {
+    background: rgba(255, 182, 193, 0.3);
+    padding: 25px;
+    border-radius: 15px;
+    border-left: 4px solid var(--primary-pink);
+    font-size: 1.1rem;
+    line-height: 2.2;
+}
+
+.letter-signature {
+    text-align: right;
+    margin-top: 35px;
+    font-size: 1.2rem;
+}
+
+.letter-signature span {
+    font-size: 2rem;
+    color: var(--deep-rose);
+}
+
+.letter-box .btn {
+    display: block;
+    width: 100%;
+    margin-top: 35px;
+}
+
+/* ========================================
+   CELEBRATION SCREEN
+   ======================================== */
+.celebration-container {
+    text-align: center;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 194, 209, 0.95) 100%);
+    padding: 50px 40px;
+}
+
+.celebration-content {
+    position: relative;
+    z-index: 2;
+}
+
+.big-heart {
+    font-size: 100px;
+    animation: heartbeat 1s ease-in-out infinite;
+}
+
+.celebration-title {
+    font-size: 2.8rem;
+    color: var(--deep-rose);
+    margin: 20px 0 10px;
+}
+
+.celebration-subtitle {
+    font-size: 1.6rem;
+    color: var(--text-dark);
+    margin-bottom: 25px;
+}
+
+.celebration-text {
+    font-size: 1.2rem;
+    color: var(--text-light);
+    margin-bottom: 25px;
+    line-height: 1.8;
+}
+
+.couple-names {
+    font-size: 2.5rem;
+    color: var(--deep-rose);
+    margin-bottom: 10px;
+}
+
+.forever-text {
+    color: var(--text-light);
+    font-size: 1rem;
+    margin-bottom: 25px;
+}
+
+.final-hearts {
+    font-size: 2rem;
+    margin-bottom: 30px;
+    letter-spacing: 10px;
+}
+
+/* ========================================
+   LEVEL COMPLETE OVERLAY
+   ======================================== */
+.level-complete,
+.quiz-complete {
+    text-align: center;
+    padding: 40px;
+    animation: popIn 0.5s ease-out;
+}
+
+.complete-icon {
+    font-size: 60px;
+    margin-bottom: 20px;
+}
+
+.level-complete h3,
+.quiz-complete h3 {
+    color: var(--deep-rose);
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+}
+
+.level-complete p,
+.quiz-complete p {
+    color: var(--text-light);
+    margin-bottom: 25px;
+    font-size: 1.1rem;
+}
+
+/* ========================================
+   UTILITIES
+   ======================================== */
+.hidden {
+    display: none !important;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+@media (max-width: 768px) {
+    .container {
+        padding: 25px;
+        border-radius: 20px;
+    }
+
+    .title {
+        font-size: 2.5rem;
+    }
+
+    .section-title {
+        font-size: 1.5rem;
+    }
+
+    .levels-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .memory-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+    }
+
+    .memory-card {
+        font-size: 1.5rem;
+    }
+
+    .letter-box {
+        padding: 25px;
+    }
+
+    .letter-header h2 {
+        font-size: 2rem;
+    }
+
+    .game-area {
+        height: 280px;
+    }
+
+    .word-card {
+        padding: 15px 25px;
+        font-size: 1.1rem;
+    }
+
+    .celebration-title {
+        font-size: 2rem;
+    }
+
+    .couple-names {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .title {
+        font-size: 2rem;
+    }
+
+    .btn {
+        padding: 12px 30px;
+        font-size: 1rem;
+    }
+
+    .memory-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .celebration-title {
+        font-size: 1.6rem;
+    }
+
+    .big-heart {
+        font-size: 70px;
+    }
+
+    .letter-content {
+        font-size: 0.95rem;
+    }
+
+    .promises {
+        font-size: 1rem;
+        padding: 20px;
+    }
+}
+
+/* ========================================
+   CONFETTI ANIMATION
+   ======================================== */
+#confettiCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1000;
+}
+
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    animation: confettiFall 4s ease-out forwards;
+}
+
+@keyframes confettiFall {
+    0% {
+        transform: translateY(-100px) rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}

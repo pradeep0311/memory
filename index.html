@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine's Day, Varsha 💕</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Dancing+Script:wght@700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Floating Hearts Background -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <!-- Welcome Screen -->
+    <div class="screen active" id="welcomeScreen">
+        <div class="container welcome-container">
+            <div class="heart-icon">💕</div>
+            <p class="date-badge">14th February 2026</p>
+            <h1 class="title dancing">For My Varsha</h1>
+            <p class="subtitle">Our First Valentine's Day Together</p>
+            <p class="hint">I made something special just for you...</p>
+            <button class="btn primary" onclick="startGame()">Begin Our Story ✨</button>
+        </div>
+    </div>
+
+    <!-- Level Select Screen -->
+    <div class="screen" id="levelSelect">
+        <div class="container">
+            <h2 class="section-title">Our Love Story 💗</h2>
+            <p class="level-hint">Complete each chapter to unlock my Valentine's letter �</p>
+            <div class="levels-grid">
+                <div class="level-card" id="level1Card" onclick="loadLevel(1)">
+                    <div class="level-icon">💭</div>
+                    <h3>Chapter 1</h3>
+                    <p>How Well Do You Know Me?</p>
+                    <div class="level-status" id="level1Status">🔓 Unlocked</div>
+                </div>
+                <div class="level-card locked" id="level2Card" onclick="loadLevel(2)">
+                    <div class="level-icon">💖</div>
+                    <h3>Chapter 2</h3>
+                    <p>Why I Love You</p>
+                    <div class="level-status" id="level2Status">🔒 Locked</div>
+                </div>
+                <div class="level-card locked" id="level3Card" onclick="loadLevel(3)">
+                    <div class="level-icon">📸</div>
+                    <h3>Chapter 3</h3>
+                    <p>Moments That Made Me Fall</p>
+                    <div class="level-status" id="level3Status">🔒 Locked</div>
+                </div>
+                <div class="level-card locked" id="level4Card" onclick="loadLevel(4)">
+                    <div class="level-icon">✨</div>
+                    <h3>Chapter 4</h3>
+                    <p>What You Mean To Me</p>
+                    <div class="level-status" id="level4Status">🔒 Locked</div>
+                </div>
+                <div class="level-card final locked" id="level5Card" onclick="loadLevel(5)">
+                    <div class="level-icon">💌</div>
+                    <h3>Final Chapter</h3>
+                    <p>My Valentine's Letter To You</p>
+                    <div class="level-status" id="level5Status">🔒 Complete all chapters first</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Level 1: Quiz Game -->
+    <div class="screen" id="level1Screen">
+        <div class="container">
+            <button class="back-btn" onclick="goToLevelSelect()">← Back</button>
+            <h2 class="section-title">💭 How Well Do You Know Me?</h2>
+            <p class="level-intro">Let's see how much you know about your Deepu 💕</p>
+
+            <div class="quiz-container" id="quizContainer">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="quizProgress"></div>
+                </div>
+                <div class="question-box" id="questionBox">
+                    <!-- Questions will be loaded here -->
+                </div>
+                <div class="options-box" id="optionsBox">
+                    <!-- Options will be loaded here -->
+                </div>
+                <div class="sweet-message hidden" id="sweetMessage">
+                    <!-- Sweet messages appear here -->
+                </div>
+            </div>
+            <div class="quiz-complete hidden" id="quizComplete">
+                <div class="complete-icon">🎉</div>
+                <h3>You Know Me So Well!</h3>
+                <p id="quizFinalMessage"></p>
+                <button class="btn primary" onclick="completeLevel(1)">Continue ✨</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Level 2: Collect Hearts Game -->
+    <div class="screen" id="level2Screen">
+        <div class="container">
+            <button class="back-btn" onclick="goToLevelSelect()">← Back</button>
+            <h2 class="section-title">💖 Why I Love You</h2>
+            <p class="level-intro">Collect each heart to discover a reason 💕</p>
+
+            <div class="hearts-game" id="heartsGame">
+                <div class="hearts-counter">
+                    <span id="heartsCollected">0</span> / <span id="heartsTotal">8</span> reasons collected
+                </div>
+                <div class="game-area" id="gameArea">
+                    <!-- Hearts will spawn here -->
+                </div>
+                <div class="love-reason hidden" id="loveReason">
+                    <p id="reasonText"></p>
+                </div>
+            </div>
+            <div class="level-complete hidden" id="level2Complete">
+                <div class="complete-icon">💝</div>
+                <h3>These Are Just Some Reasons...</h3>
+                <p>The real list would never end, Varsha.</p>
+                <button class="btn primary" onclick="completeLevel(2)">Continue ✨</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Level 3: Memory Cards Game -->
+    <div class="screen" id="level3Screen">
+        <div class="container">
+            <button class="back-btn" onclick="goToLevelSelect()">← Back</button>
+            <h2 class="section-title">📸 Moments That Made Me Fall</h2>
+            <p class="level-intro">Each card holds a memory that changed my life</p>
+
+            <div class="memory-game" id="memoryGame">
+                <div class="memory-grid" id="memoryGrid">
+                    <!-- Memory cards will be generated here -->
+                </div>
+                <div class="memory-reveal hidden" id="memoryReveal">
+                    <p id="memoryText"></p>
+                    <button class="btn secondary" onclick="closeMemory()">Close 💕</button>
+                </div>
+            </div>
+            <div class="level-complete hidden" id="level3Complete">
+                <div class="complete-icon">💫</div>
+                <h3>Every Moment With You Is Precious</h3>
+                <p>And our story is just beginning, my love.</p>
+                <button class="btn primary" onclick="completeLevel(3)">Continue ✨</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Level 4: Word Unlock Game -->
+    <div class="screen" id="level4Screen">
+        <div class="container">
+            <button class="back-btn" onclick="goToLevelSelect()">← Back</button>
+            <h2 class="section-title">✨ What You Mean To Me</h2>
+            <p class="level-intro">Tap each word to unlock what you truly are to me</p>
+
+            <div class="words-game" id="wordsGame">
+                <div class="words-grid" id="wordsGrid">
+                    <!-- Word cards will be generated here -->
+                </div>
+                <div class="word-meaning hidden" id="wordMeaning">
+                    <h3 id="wordTitle"></h3>
+                    <p id="wordDescription"></p>
+                </div>
+            </div>
+            <div class="level-complete hidden" id="level4Complete">
+                <div class="complete-icon">💎</div>
+                <h3>You Are My Everything, Varsha</h3>
+                <p>No word will ever be enough...</p>
+                <button class="btn primary" onclick="completeLevel(4)">Unlock My Letter 💌</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Level 5: The Final Letter -->
+    <div class="screen" id="level5Screen">
+        <div class="container letter-container">
+            <div class="letter-box" id="letterBox">
+                <div class="letter-header">
+                    <span class="letter-date">Valentine's Day 2026 • Our First Together 💕</span>
+                    <h2 class="dancing">My Dearest Varsha,</h2>
+                </div>
+                <div class="letter-content" id="letterContent">
+                    <p>If you're reading this, you've played through everything I made for you. And honestly? Just
+                        knowing you took the time to go through our memories... that already makes me the luckiest
+                        person in the world.</p>
+
+                    <p>This is our first Valentine's Day together. And I wanted it to be different. Not flowers that
+                        fade. Not chocolates you'll finish. I wanted to give you something that shows you how I really
+                        feel. How I've been feeling since the very first moment.</p>
+
+                    <p><strong>21st January 2026.</strong> That was the day we held hands for the first time. And
+                        Varsha... that moment? I knew. I knew you were going to be my life partner. It wasn't just
+                        butterflies. It was certainty. Peace. Home.</p>
+
+                    <p>I love the way you look into my eyes. Not past me. Not through me. <em>Into</em> me. Like you
+                        actually see who I am. Like I matter. Nobody has ever made me feel that seen.</p>
+
+                    <p>And so, on this Valentine's Day, I want to make you some promises. Not the dramatic movie kind.
+                        The real kind:</p>
+
+                    <p class="promises">
+                        🤍 I promise to never be toxic to you.<br>
+                        🤍 I promise to never objectify you.<br>
+                        🤍 I promise to protect your peace — always.<br>
+                        🤍 I promise to choose you. Every single day.
+                    </p>
+
+                    <p>You make me want to be a better man, Varsha. Not because you ask me to. But because you deserve
+                        someone who keeps growing.</p>
+
+                    <p>I love you more today than I did yesterday.<br>And I'll love you even more tomorrow.</p>
+
+                    <p>Happy First Valentine's Day, my love. The first of many. The first of forever.</p>
+
+                    <p class="letter-signature">
+                        Forever yours,<br>
+                        <span class="dancing">Your Deepu 💕</span>
+                    </p>
+                </div>
+                <button class="btn primary" onclick="showFinalCelebration()">I Love You Too, Deepu 💕</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Final Celebration -->
+    <div class="screen" id="celebrationScreen">
+        <div class="container celebration-container">
+            <div id="confettiCanvas"></div>
+            <div class="celebration-content">
+                <div class="big-heart">💖</div>
+                <h1 class="dancing celebration-title">This Wasn't Just A Game...</h1>
+                <h2 class="celebration-subtitle">This Was Me Choosing You</h2>
+                <p class="celebration-text">Happy Valentine's Day, Varsha.<br>You are, and always will be, my person.
+                </p>
+                <div class="couple-names dancing">
+                    Deepu 💕 Varsha
+                </div>
+                <p class="forever-text">14.02.2026 — Our First Valentine's Day</p>
+                <div class="final-hearts">
+                    💕 💖 💕 💖 💕
+                </div>
+                <button class="btn secondary" onclick="restartGame()">Relive Our Story 🔄</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
